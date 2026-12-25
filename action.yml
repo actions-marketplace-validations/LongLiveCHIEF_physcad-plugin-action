@@ -1,0 +1,35 @@
+name: Package PhysCAD Plugin
+description: Checks a PhysCAD plugin and packages it as a .physcadplugin file
+author: Brian Vanderbusch
+branding:
+  icon: package
+  color: blue
+inputs:
+  path:
+    description: The plugin's folder, with plugin.json at its top.
+    default: .
+  files:
+    description: >-
+      The files to package, one path or glob per line, relative to the plugin's folder. By default, every file
+      except those matching devIgnore in plugin.json, dotfiles, node_modules and .physcadplugin files.
+    default: ""
+  output-dir:
+    description: The folder to write the package to. It is created if needed.
+    default: dist
+  file-name:
+    description: >-
+      The package's file name. By default, the last part of the plugin's id and its version, such as
+      my-plugin-1.2.3.physcadplugin. {version} is replaced by the version in plugin.json.
+    default: ""
+outputs:
+  file:
+    description: The path of the package, relative to the workspace.
+  file-name:
+    description: The package's file name.
+  id:
+    description: The plugin's id, from plugin.json.
+  version:
+    description: The plugin's version, from plugin.json.
+runs:
+  using: node24
+  main: index.js
